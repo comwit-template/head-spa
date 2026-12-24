@@ -2,18 +2,72 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 스틸스톤 테마. 마른 돌 같은 회색 바탕에 먹색 글자. 첫 화면과 코스는 젖은 돌이라 `dark` 를 씌워 먹색 바탕에 은빛 글자로 바꾼다.
+   아래 색을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #c8cbc9; /* 마른 돌 */
+  --canvas-raised: #d6d8d6;
+  --canvas-overlay: #d6d8d6;
+  --surface-subtle: #bfc3c1;
+  --fill: #b6bab8;
+  --fill-strong: #a6abaa;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #141617; /* 먹 */
+  --ink-soft: #2f3435;
+  --ink-muted: #464d4e;
+  --ink-subtle: #596162;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #aeb3b1;
+  --line-strong: #7b8281;
+
+  --brand: #141617;
+  --brand-foreground: #e6eae9;
+  --brand-strong: #000000;
+  --brand-ink: #141617;
+  --brand-surface: #b9bdbb;
+
+  --display-font: var(--font-sans);
+  --text-scale: 1.02;
+  /* 돌을 자른 듯 모두 곧은 모서리다. */
+  --radius: 0px;
+  --card-radius: 0px;
+  --pill-radius: 0px;
+}
+/* 젖은 돌. 구역의 바깥에 `dark` 를 붙이면 그 안의 글자, 선, 단추가 함께 바뀐다. */
+.dark {
+  --canvas: #161819;
+  --canvas-raised: #202223;
+  --canvas-overlay: #202223;
+  --surface-subtle: #1c1e1f;
+  --fill: #282b2c;
+  --fill-strong: #363a3b;
+
+  --ink: #e6eae9; /* 물의 은빛 */
+  --ink-soft: #c0c7c6;
+  --ink-muted: #969f9f;
+  --ink-subtle: #7d8787;
+
+  --line: #333738;
+  --line-strong: #626a6b;
+
+  --brand: #e1e6e5;
+  --brand-foreground: #161819;
+  --brand-strong: #ffffff;
+  --brand-ink: #e6eae9;
+  --brand-surface: #252829;
+}
+
+@theme inline {
+  /* 가는 산세리프. 이름과 숫자에만 쓴다. 한글은 프리텐다드로 넘어간다. */
+  --font-latin: "Jost Variable", var(--font-sans);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +77,90 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* 첫 화면: 물줄기의 빛이 아래로 흐르고, 닿은 자리에서 물결이 번진다. */
+  .thread {
+    background: repeating-linear-gradient(to bottom, transparent 0 60px, rgb(255 255 255 / 0.85) 100px, transparent 160px) 0 0 / 100% 160px;
+    animation: thread 0.75s linear infinite;
+  }
+  .ring {
+    animation: ring 4.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+  .ring:nth-child(2) {
+    animation-delay: 2.4s;
+  }
+  /* 코스: 고른 시간의 순서가 위에서부터 한 줄씩 내려온다. */
+  .pour {
+    animation: pour 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--at) * 70ms);
+  }
+  .flow {
+    transform-origin: top;
+    animation: flow 1.1s cubic-bezier(0.3, 0.2, 0.2, 1) both;
+  }
+  .appear {
+    animation: appear 1.2s ease-out 0.4s both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .thread,
+    .ring {
+      display: none;
+    }
+    .pour,
+    .flow,
+    .appear {
+      animation: none;
+    }
+  }
+}
+
+@keyframes thread {
+  to {
+    background-position: 0 160px;
+  }
+}
+@keyframes ring {
+  from {
+    opacity: 0.5;
+    transform: scale(0.12);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes pour {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes flow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

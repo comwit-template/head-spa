@@ -12,6 +12,84 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ---
 
+## Current state: sample head spa, database not connected
+
+- The tables, migrations and admin are ready. **The database and storage are not
+  connected yet**, and every course, therapist, room, time, place, phone number and booking on
+  screen is a sample. Photos are AI-made (`docs/images.md`).
+- `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`,
+  `src/services/app/state/source.ts` reads `src/lib/sample-spa`, booking requests stay in
+  the visitor's browser, and the admin shows only how to open it.
+- Until then, change content in `src/lib/sample-spa/items.ts` and photos in `public/spa/`.
+  The shape and limits of all content live in `src/lib/spa/schema.ts`.
+- **Tell a new owner where they are.** When a conversation starts without a clear task, or
+  after the first request is done, say once in two short sentences that the site is
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
+
+  > 이 사이트를 우리 헤드스파에 맞게 바꿔 줘.
+  >
+  > 상호:
+  > 코스와 걸리는 시간, 가격:
+  > 관리사:
+  > 영업시간과 쉬는 날:
+  > 방이나 자리 수:
+  > 취소 기준:
+  > 전화번호와 주소:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 코스를 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 예약을 받게 바꿔서 배포해 줘.
+
+  Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
+- That message, filled in or not, means the whole `open-spa` skill: check what was given,
+  ask for the blanks once, fit the site to the spa, connect both resources, copy it with
+  `pnpm seed:spa`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to take real bookings or edit therapists and
+  courses in the admin mean the same skill from its connect step, with the sample as it is.
+
+### Booking rules to keep
+
+- Days are Korean calendar strings (`'2026-12-24'`) and times are minutes from midnight
+  (`630` is 10:30). Use `src/lib/booking/day.ts` and `time.ts`; never build one from a local
+  `Date`, and never use a native date or time input.
+- `src/lib/booking/time-rules.ts` decides open hours, lunch, closed days, each therapist's
+  hours, length, clean-up time and notice for the screen, the sample and the server alike.
+  Change a rule there, once. The server never trusts a time, length or price sent by the browser.
+- `visitDays()` in `src/lib/spa/visit.ts` is the only place that decides what a day says.
+  마감 and 휴무 are about the whole spa; a day that only the chosen course or therapist cannot
+  take says 자리 없음. Do not compute a day state in a screen.
+- A booking or a block is saved in one batch with its rows in `resource_slots` (one row per
+  10 minutes), whose primary key (resource, slot) stops double booking. Never check first and
+  insert later, and never write one without the other. Cancelling removes the slots.
+- `bookings.ends_at` includes the clean-up time. The length the visitor sees is in `lines`.
+- The tables are not spa-only: a resource is a person, a room or a seat, and `unit` is
+  `night` or `time`. Spa-only content belongs in `resources.content` or `site_settings`.
+- Public calendar responses never contain a name, a course or a block reason. Visitors read
+  a booking only with its code and phone number. Only `requireAdmin()` APIs read the rest.
+
+### Courses, steps and rooms
+
+- Visitors choose how long to rest, not a course name. A course has no length field:
+  `courseMinutes()` in `src/lib/spa/course.ts` adds up its steps, and the screens, the sample
+  and `booking/create` all use it. Never add up minutes anywhere else.
+- Steps are in units of 5 minutes, and a whole course in units of 10. Two courses cannot
+  have the same length.
+- Show only times where the whole length is free (`visitTimes`, `openings`). Do not split one
+  booking into two gaps.
+- A booking keeps the course, steps, room and price of the moment it was made.
+- Bookings are per therapist, and each therapist works in one room. `roomClash()` refuses two
+  therapists in the same room at the same time, so the spa never takes more visitors than rooms.
+
+### Copy
+
+- It is a place to rest, not a treatment. Never write 치료, 탈모, 발모, or promise results.
+  No reviews, no before-and-after pictures, no invented awards or years of experience.
+- Keep the line that asks visitors with a wound or recent surgery to call first. Do not
+  collect health details in the booking form.
+- Colours are stone grey, ink and the silver of water. `dark` marks the wet-stone sections.
+
+---
+
 ## Development Flow
 
 1. **Screens first** with mock data; connect a DB only when the product needs real persistence.
@@ -24,13 +102,14 @@ You help non-developer users build a Comwit project through voice/chat.
    the API boundary, keeping the real state/query/action flow.
 
 <!-- comwit:resource database data -->
-- No database is connected. All data lives in `src/server/repository/_data/`
-  mock files; never hardcode data in pages.
-- When a feature needs persistence, connect it through MCP `setup_database`
-  and run its `nextSteps`, keeping implementation within the requested scope.
-  The full mock-to-database workflow is available through `/refactoring`
-  (Codex: `$refactoring`); run it only when the user explicitly invokes it.
-<!-- /comwit:resource -->
+- Data goes through `src/server/repository/` backed by the Drizzle client in
+  `src/server/db/`; never hardcode data in pages. Connect the database only through the
+  `open-spa` skill.
+- Every new query needs a matching index in `src/server/db/schema.ts`. Run
+  `pnpm drizzle-kit generate` after a schema change, summarize the SQL, and migrate only
+  after explicit approval (a request to connect through `open-spa` is one).
+- Something new on a public screen needs a field in `src/lib/spa/schema.ts`, the sample,
+  and an input in the admin, or it disappears when the site goes live.
 
 ---
 
@@ -64,6 +143,8 @@ You help non-developer users build a Comwit project through voice/chat.
 ### Checks
 
 - After every code change run `pnpm run validate` and fix all errors.
+- `pnpm test` checks booking rules, simultaneous requests, rooms, the sample, the copy to a temporary
+  local database and admin access.
 - Storybook checks are separate: `pnpm validate:storybook` / `pnpm build-storybook`.
   Missing or incomplete API mocks must never fail service `validate` or `build`.
 - Mutation testing runs only when the user explicitly asks for it — never as
