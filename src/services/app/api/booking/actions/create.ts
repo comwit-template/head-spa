@@ -22,9 +22,9 @@ const _create: BookingAPI['create'] = (request) =>
     ])
     const course = findCourse(spa, courseId)
     const therapist = resource?.active && resource.unit === 'time' ? presentTherapistInput(resource, []) : null
-    if (!course || !therapist || !canDo(therapist, course)) throw new ActionError('지금은 받지 않는 코스예요. 다시 골라 주세요.')
+    if (!course || !therapist || !canDo(therapist, course)) throw new ActionError('현재 예약을 받지 않는 코스입니다. 다른 코스를 선택해 주세요.')
     // 시간과 값은 늘 서버에서 다시 더한다. 손님이 본 것과 다르면 받지 않는다.
-    if (courseMinutes(course) !== minutes || course.price !== price) throw new ActionError('그 사이 시간이나 값이 바뀌었어요. 시각을 다시 골라 주세요.')
+    if (courseMinutes(course) !== minutes || course.price !== price) throw new ActionError('코스 소요 시간이나 가격이 변경됐습니다. 방문 시간을 다시 선택해 주세요.')
 
     const { now, until } = bookableRange(spa)
     const sheet = day >= now.day && day < until ? (await readSheets(spa, [therapistId], day, addDays(day, 1))).get(therapistId)![0] : undefined
@@ -39,7 +39,7 @@ const _create: BookingAPI['create'] = (request) =>
       bookingRepository.countSince(since),
     ])
     if (samePhone >= PER_PHONE || all >= PER_SITE)
-      throw new ActionError('지금은 신청을 더 받을 수 없어요. 전화로 문의해 주세요.')
+      throw new ActionError('지금은 추가 예약을 받을 수 없습니다. 전화로 문의해 주세요.')
 
     // 위에서 비었는지 본 것은 안내를 위해서다. 겹침은 여기서 표의 기본 키가 막는다.
     const id = await bookingRepository.create('time', {
@@ -53,7 +53,7 @@ const _create: BookingAPI['create'] = (request) =>
       lines: visitLines(spa, course, therapist),
       total: course.price,
     })
-    if (!id) throw new ActionError('방금 다른 분이 같은 시각을 예약했어요. 다른 시각을 골라 주세요.')
+    if (!id) throw new ActionError('방금 다른 분이 예약했습니다. 다른 방문 시간을 선택해 주세요.')
     return presentBooking((await bookingRepository.findById(id))!)
   })
 

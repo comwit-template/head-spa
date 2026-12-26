@@ -170,9 +170,9 @@ describe('코스 길이와 관리사마다의 시간표를 서버가 지킨다',
     expect(await context.db!.select().from(bookings)).toHaveLength(0)
   })
   it('화면이 보낸 시간과 값을 믿지 않고, 값과 동의, 필수 질문을 확인한다', async () => {
-    await expect(book('ga', '10:00', { minutes: 10 })).rejects.toThrow('시간이나 값이 바뀌었어요')
+    await expect(book('ga', '10:00', { minutes: 10 })).rejects.toThrow('코스 소요 시간이나 가격이 변경됐습니다')
     await expect(book('ga', '10:00', { agreed: false as true })).rejects.toThrow('개인정보')
-    await expect(book('ga', '10:00', { price: 1 })).rejects.toThrow('값이 바뀌었어요')
+    await expect(book('ga', '10:00', { price: 1 })).rejects.toThrow('코스 소요 시간이나 가격이 변경됐습니다')
     await expect(book('ga', '10:00', { courseId: '없는코스' })).rejects.toThrow('받지 않는 코스')
     await expect(book('ga', '10:00', { answers: {} })).rejects.toThrow('답해 주세요')
     await expect(book('ga', '10:00', { phone: '1234' })).rejects.toThrow('전화번호')

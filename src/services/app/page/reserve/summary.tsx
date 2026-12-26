@@ -15,11 +15,11 @@ export function Summary(props: BarProps) {
     <aside aria-label="고른 예약" className="hidden self-start lg:sticky lg:top-24 lg:block">
       <Photo image={course.image} alt="" sizes="352px" className="aspect-[3/2] w-full" />
       <p className="mt-6 flex items-baseline gap-2"><span className={cn(latin, 'text-[5rem]')}>{courseMinutes(course)}</span><span className="text-body">분</span></p>
-      <p className="mt-4 text-label text-pretty text-soft-foreground">{course.steps.map(({ name, minutes }) => `${name} ${minutes}`).join(', ')}</p>
+      <p className="mt-4 text-label text-pretty text-soft-foreground">{course.steps.map(({ name, minutes }) => `${name} ${minutes}분`).join(', ')}</p>
       <dl className="mt-5 border-t border-border-strong text-body">
         {[
-          ['관리사', who ? who.name : '누구든 좋아요'],
-          ['시각', day ? `${dayLabel(day)}${time ? ` ${clockLabel(time.start)}` : ''}` : '–'],
+          ['관리사', who ? who.name : '미지정'],
+          ['방문 일시', day ? `${dayLabel(day)}${time ? ` ${clockLabel(time.start)}` : ''}` : '–'],
           ['가격', won(course.price)],
         ].map(([name, value]) => (
           <div key={name} className="flex justify-between gap-4 border-b border-border py-3"><dt className="shrink-0 text-muted-foreground">{name}</dt><dd className="text-right tabular-nums">{value}</dd></div>

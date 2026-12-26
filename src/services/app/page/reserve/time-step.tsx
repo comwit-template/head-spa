@@ -3,7 +3,7 @@
 import { clock, dayLabel } from '@/lib/booking'
 import { Button } from '@/lib/components/ui/button'
 import { Skeleton } from '@/lib/components/ui/skeleton'
-import { courseName, DAY_NOTE, type VisitTime } from '@/lib/spa'
+import { courseName, won, DAY_NOTE, type VisitTime } from '@/lib/spa'
 import { cn } from '@/lib/utils'
 import { pageTitle, Photo, VisitCalendar } from '@/services/app/_components'
 import type { Draft } from './use-draft'
@@ -13,10 +13,10 @@ export function TimeStep({ draft }: { draft: Draft }) {
   const [morning, afternoon] = [times.filter(({ start }) => start < 720), times.filter(({ start }) => start >= 720)]
   return (
     <>
-      <h1 className={pageTitle}>언제 오시겠어요?</h1>
-      {course ? <p className="mt-2 text-body text-soft-foreground">{courseName(course)}이 이어서 비는 시각만 보여요.</p> : null}
+      <h1 className={pageTitle}>관리사와 방문 일시</h1>
+      {course ? <p className="mt-2 text-body text-soft-foreground">{courseName(course)} 코스 · {won(course.price)}</p> : null}
       {able.length > 1 ? (
-        <div role="radiogroup" aria-label="관리사" className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 md:mx-0 md:mt-8 md:px-0">
+        <div role="radiogroup" aria-label="관리사" className="no-scrollbar mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap md:mt-8">
           {[null, ...able].map((item) => {
             const on = item?.id === therapist?.id
             return (
@@ -28,12 +28,12 @@ export function TimeStep({ draft }: { draft: Draft }) {
                 role="radio"
                 aria-checked={on}
                 onClick={() => go({ therapist: item?.slug ?? null, at: null })}
-                className={cn('flex h-16 shrink-0 items-center gap-3 border pr-5 text-left', on ? 'border-foreground bg-card' : 'border-border hover:border-input', !item && 'pl-5')}
+                className={cn('flex h-16 shrink-0 items-center gap-2 border pr-1 sm:pr-4 text-left', on ? 'border-foreground bg-card' : 'border-border hover:border-input', !item && 'pl-5')}
               >
                 {item ? <Photo image={item.photo} alt="" sizes="52px" className="h-full w-13" /> : null}
                 <span>
-                  <span className="block text-body font-medium">{item?.name ?? '누구든 좋아요'}</span>
-                  <span className="block text-caption font-normal text-muted-foreground">{item?.role ?? '빈 시각이 가장 많아요'}</span>
+                  <span className="block text-body font-medium">{item?.name ?? '관리사 미지정'}</span>
+                  <span className="block text-caption font-normal text-muted-foreground">{item?.role ?? '가능한 시간 전체'}</span>
                 </span>
               </Button>
             )
@@ -51,7 +51,7 @@ export function TimeStep({ draft }: { draft: Draft }) {
             </>
           ) : (
             <p className="text-body text-muted-foreground xl:pt-3">
-              {askedDay ? `${dayLabel(askedDay.day)} ${askedDay.state === 'away' ? '이만큼 이어서 비는 시각이 없어요' : DAY_NOTE[askedDay.state]}. 다른 날을 골라 주세요.` : '날짜를 고르면 시각이 나와요.'}
+              {askedDay ? `${dayLabel(askedDay.day)} ${askedDay.state === 'away' ? '선택한 조건에 맞는 시간이 없습니다' : DAY_NOTE[askedDay.state]}. 다른 날짜를 선택해 주세요.` : '방문 날짜를 선택하면 예약 가능한 시간이 표시됩니다.'}
             </p>
           )}
         </div>

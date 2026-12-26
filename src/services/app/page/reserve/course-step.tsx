@@ -13,10 +13,10 @@ export function CourseStep({ spa, draft }: { spa: Spa; draft: Draft }) {
   const courses = byLength(spa.courses).filter((course) => !asked || canDo(asked, course))
   return (
     <>
-      <h1 className={pageTitle}>얼마나 쉬다 가실래요?</h1>
+      <h1 className={pageTitle}>코스 선택</h1>
       {asked ? (
         <p className="mt-2 text-body text-soft-foreground">
-          {asked.name} 관리사가 맡는 시간만 보여요.{' '}
+          {asked.name} 관리사가 담당하는 코스입니다.{' '}
           <Button type="button" variant="plain" size="none" onClick={() => go({ therapist: null })} className="inline text-body underline decoration-border-strong underline-offset-4 hover:decoration-current">모두 보기</Button>
         </p>
       ) : null}
@@ -30,9 +30,9 @@ export function CourseStep({ spa, draft }: { spa: Spa; draft: Draft }) {
               aria-label={`${courseName(course)}, ${won(course.price)}`}
               aria-pressed={picked?.id === course.id}
               onClick={() => go({ course: course.id, at: null, step: 'time' }, 'push')}
-              className="group grid w-full grid-cols-[5.5rem_1fr_auto] items-center gap-4 rounded-none py-4 text-left font-normal whitespace-normal md:grid-cols-[10rem_1fr_12rem_auto] md:gap-8 md:py-5"
+              className="group grid w-full grid-cols-[5.5rem_1fr_auto] items-center gap-2 rounded-none py-4 text-left font-normal whitespace-normal md:grid-cols-[10rem_1fr_12rem_auto] md:gap-8 md:py-5"
             >
-              <span className={cn(latin, 'self-center text-[3.25rem] md:text-[5.5rem]')}>{courseMinutes(course)}</span>
+              <span className={cn(latin, 'self-center text-[2.5rem] md:text-[5rem]')}>{courseMinutes(course)}<span className="ml-1 font-sans text-label">분</span></span>
               <span className="min-w-0">
                 <span className="block text-body text-pretty md:text-title-md md:font-light">{course.line}</span>
                 <span className="mt-1.5 block text-label text-pretty text-muted-foreground">{course.steps.map(({ name }) => name).join(', ')}</span>

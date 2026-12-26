@@ -1,40 +1,44 @@
 'use client'
 
+import Link from 'next/link'
 import { Button } from '@/lib/components/ui/button'
-import { byLength, courseMinutes, type Spa } from '@/lib/spa'
+import { byLength, courseMinutes, won, type Course, type Spa } from '@/lib/spa'
 import { cn } from '@/lib/utils'
 import { container, Picture } from '@/services/app/_components'
 
 /** 사진의 아래 끝에서 물이 닿는 자리까지. 사진 높이에 대한 비율이고, 사진을 바꾸면 함께 고친다. */
 const LANDS = { '--wide': 0.204, '--tall': 0.183 } as React.CSSProperties
 
-/**
- * 화면 위 끝에서 떨어지는 물줄기 하나. 그 오른쪽에 쉴 시간이 작은 숫자로 선다.
- * 사진은 가운데와 아래를 맞춰 채우므로 물줄기가 늘 화면 한가운데에 온다.
- */
-export function Hero({ spa, onPick }: { spa: Spa; onPick(id: string): void }) {
+/** 물줄기를 기준으로 코스별 시간과 가격을 비교하고, 선택한 코스로 바로 예약 시간을 조회한다. */
+export function Hero({ spa, selected, onPick }: { spa: Spa; selected: Course; onPick(id: string): void }) {
   const { text, image, mobileImage } = spa.hero
-  function pick(id: string) {
-    onPick(id)
-    document.getElementById('time')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  }
   return (
-    <section className="dark relative -mt-16 h-[calc(100svh-3.5rem)] min-h-[28rem] overflow-hidden bg-background text-foreground md:-mt-20 md:h-svh md:min-h-[34rem]" style={LANDS}>
+    <section className="dark relative -mt-16 flex min-h-[calc(100svh-3.5rem)] flex-col justify-center overflow-hidden bg-background pt-20 pb-28 text-foreground md:-mt-20 md:min-h-svh md:pt-28 md:pb-36" style={LANDS}>
       <Picture image={image} mobileImage={mobileImage} alt="" eager wide="(min-width: 768px) and (orientation: landscape)" className="absolute inset-0 size-full bg-transparent object-bottom" />
       <Water />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-background/50 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-0 bg-background/20" />
-      <div className="appear absolute top-[21%] bottom-[34%] left-1/2 flex flex-col justify-between pl-8 md:top-[20%] md:bottom-[30%] md:pl-12" role="group" aria-label="쉴 시간 고르기">
-        {byLength(spa.courses).map((course) => (
-          <Button key={course.id} type="button" variant="plain" size="none" onClick={() => pick(course.id)} aria-label={`${courseMinutes(course)}분, ${course.line}`} className="group relative flex h-11 items-center justify-start gap-1.5 rounded-none text-left font-normal">
-            <span aria-hidden="true" className="absolute right-full mr-2 h-px w-4 origin-right bg-foreground/45 transition-all duration-slow group-hover:w-6 group-hover:bg-foreground group-focus-visible:bg-foreground md:mr-3 md:w-6 md:group-hover:w-9" />
-            <span className="font-latin text-[1.625rem] leading-none font-light tracking-[-0.01em] md:text-[2rem]">{courseMinutes(course)}</span>
-            <span className="self-end pb-2.5 text-caption text-foreground/90 md:pb-2">분</span>
-            <span className="absolute left-full ml-6 text-label whitespace-nowrap text-foreground/85 opacity-0 transition-opacity duration-slow group-hover:opacity-100 group-focus-visible:opacity-100 max-md:hidden">{course.line}</span>
-          </Button>
-        ))}
+      <div aria-hidden="true" className="absolute inset-0 bg-background/60 md:bg-linear-to-r md:from-background/20 md:via-background/40 md:to-background/70" />
+      <div className="appear relative mx-auto w-full max-w-sm px-6 md:mr-auto md:ml-[50%] md:w-1/2 md:max-w-xl md:px-10 xl:px-14">
+        <div role="group" aria-label="코스 소요 시간과 가격">
+          {byLength(spa.courses).map((course) => {
+            const on = course.id === selected.id
+            return (
+              <Button key={course.id} type="button" variant="plain" size="none" onClick={() => onPick(course.id)} aria-pressed={on}
+                className={cn('group relative grid min-h-16 w-full grid-cols-2 items-center gap-x-14 gap-y-1 rounded-none border-b py-3 font-normal whitespace-normal md:grid-cols-[5rem_1fr_auto] md:gap-x-3 md:py-5 md:text-left', on ? 'border-foreground' : 'border-foreground/25 text-foreground/95 hover:text-foreground')}>
+                <span aria-hidden="true" className={cn('absolute right-full mr-3 hidden h-px bg-foreground transition-all md:block', on ? 'w-6 xl:w-10' : 'w-2 group-hover:w-5')} />
+                <span className="text-right md:text-left"><span className="font-latin text-[2rem] leading-none font-light">{courseMinutes(course)}</span><span className="ml-1 text-label">분</span></span>
+                <span className="text-label leading-relaxed text-pretty break-keep max-md:hidden">{course.line}</span>
+                <span className="text-left text-body tabular-nums md:text-right">{won(course.price)}</span>
+              </Button>
+            )
+          })}
+        </div>
+        <p aria-live="polite" className="mt-5 min-h-12 text-center text-body text-pretty break-keep md:hidden">{selected.line}</p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 md:mt-8 md:justify-start">
+          <Button asChild className="h-12 px-4 text-body font-medium"><Link href={`/reserve?course=${selected.id}`}>{courseMinutes(selected)}분 예약 가능 시간 보기</Link></Button>
+          <Button type="button" variant="plain" size="none" className="h-11 text-label underline underline-offset-4" onClick={() => document.getElementById('time')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>관리 순서 보기</Button>
+        </div>
       </div>
-      <div className={cn(container, 'absolute inset-x-0 bottom-0 pb-4 md:pb-9')}>
+      <div className={cn(container, 'md:absolute md:inset-x-0 md:bottom-0 md:pb-9', text ? 'relative mt-10 md:mt-0' : 'absolute inset-x-0 bottom-0 pb-4')}>
         <h1>
           <span className="block font-latin text-[1.5rem] leading-none font-light tracking-[-0.01em] md:text-[2.25rem]">{spa.name}</span>
           <span className="mt-1.5 block text-caption font-normal text-foreground/75 md:mt-2.5 md:text-label">{spa.koreanName} 헤드스파</span>

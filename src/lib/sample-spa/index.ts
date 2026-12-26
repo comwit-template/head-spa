@@ -50,8 +50,8 @@ export const sampleBooking: BookingAPI = {
     const { therapistId, courseId, day, start, minutes, price, answers, agreed: _agreed, ...person } = parsed.data
     const therapist = therapists.find(({ id }) => id === therapistId)
     const course = findCourse(spa, courseId)
-    if (!therapist || !course || !canDo(therapist, course)) throw new Error('지금은 받지 않는 코스예요. 다시 골라 주세요.')
-    if (courseMinutes(course) !== minutes || course.price !== price) throw new Error('그 사이 시간이나 값이 바뀌었어요. 시각을 다시 골라 주세요.')
+    if (!therapist || !course || !canDo(therapist, course)) throw new Error('현재 예약을 받지 않는 코스입니다. 다른 코스를 선택해 주세요.')
+    if (courseMinutes(course) !== minutes || course.price !== price) throw new Error('코스 소요 시간이나 가격이 변경됐습니다. 방문 시간을 다시 선택해 주세요.')
     const calendar = sampleCalendar()
     const problem = startProblem(calendar.therapists[therapistId].find((sheet) => sheet.day === day), start, minutes, spa.booking, calendar.now)
     if (problem) throw new Error(problem)

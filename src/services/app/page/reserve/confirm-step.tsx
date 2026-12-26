@@ -10,18 +10,19 @@ export function ConfirmStep({ spa, visit, person, questions }: { spa: Spa; visit
   const { course, therapist, day, start } = visit
   const rows = [
     ['코스', courseName(course)],
-    ['하는 일', course.steps.map(({ name, minutes }) => `${name} ${minutes}분`).join(', ')],
-    ['관리사', `${therapist.name} ${therapist.role}`],
-    ...spa.space.filter(({ id }) => id === therapist.roomId).map(({ name }) => ['방', name]),
-    ['시각', `${dayLabel(day)} ${clockLabel(start)}`],
     ['가격', won(course.price)],
+    ['관리 순서', course.steps.map(({ name, minutes }) => `${name} ${minutes}분`).join(', ')],
+    ['관리사', `${therapist.name} ${therapist.role}`],
+    ...spa.space.filter(({ id }) => id === therapist.roomId).map(({ name }) => ['관리실', name]),
+    ['방문 일시', `${dayLabel(day)} ${clockLabel(start)}`],
     ['예약자', [person.name, person.phone].filter(Boolean).join(' · ')],
     ...questions.flatMap(({ id, label }) => (person.answers[id] ? [[label, person.answers[id]]] : [])),
-    ...(person.memo.trim() ? [['미리 하고 싶은 말', person.memo]] : []),
+    ...(person.memo.trim() ? [['요청사항', person.memo]] : []),
   ]
   return (
     <>
-      <h1 className={pageTitle}>이대로 신청할까요?</h1>
+      <h1 className={pageTitle}>{sampleSite ? '예약 체험 내역 확인' : '예약 신청 내용 확인'}</h1>
+      {sampleSite ? <p className="mt-4 bg-primary-surface px-4 py-3 text-body text-pretty text-primary-surface-foreground">이 브라우저에만 저장합니다. 매장에 예약을 신청하거나 결제하지 않습니다.</p> : null}
       <dl className="mt-7 border-t border-border-strong">
         {rows.map(([name, value]) => (
           <div key={name} className="grid gap-0.5 border-b border-border py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-6">
@@ -30,8 +31,8 @@ export function ConfirmStep({ spa, visit, person, questions }: { spa: Spa; visit
           </div>
         ))}
       </dl>
-      <p className="mt-6 max-w-xl text-body text-pretty text-soft-foreground">저희가 확인하고 전화나 문자로 확정을 알려 드려요. 돈은 끝난 뒤 스파에서 내세요.{spa.booking.cancel ? ` ${spa.booking.cancel}` : ''}</p>
-      {sampleSite ? <p className="mt-6 bg-primary-surface px-4 py-3 text-label text-primary-surface-foreground">지금은 견본이라 신청해도 스파에 접수되지 않고 이 브라우저에만 남아요.</p> : null}
+      {sampleSite ? null : <p className="mt-6 max-w-xl text-body text-pretty text-soft-foreground">예약 확정 여부는 전화나 문자로 안내합니다. 결제는 관리 후 매장에서 받습니다.</p>}
+      {spa.booking.cancel ? <p className="mt-4 max-w-xl text-body text-pretty text-soft-foreground">매장 취소 안내 · {spa.booking.cancel}</p> : null}
     </>
   )
 }

@@ -17,7 +17,7 @@ export function CourseTabs({ spa, value, onChange, className }: { spa: Spa; valu
     requestAnimationFrame(() => box?.querySelector<HTMLElement>(`[data-course="${next.id}"]`)?.focus())
   }
   return (
-    <div role="radiogroup" aria-label="쉴 시간" className={cn('flex justify-between gap-2 md:justify-start md:gap-9', className)}>
+    <div role="radiogroup" aria-label="코스 소요 시간" className={cn('flex flex-wrap justify-between gap-2 md:justify-start md:gap-x-7', className)}>
       {courses.map((course) => {
         const on = course.id === value
         return (
@@ -33,9 +33,9 @@ export function CourseTabs({ spa, value, onChange, className }: { spa: Spa; valu
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(course.id)}
             onKeyDown={(event) => move(event, course)}
-            className={cn('h-14 min-w-14 justify-start rounded-none border-b font-latin text-[2rem] leading-none font-light tracking-[-0.02em] transition-colors duration-slow', on ? 'border-foreground' : 'border-transparent text-muted-foreground hover:text-foreground')}
+            className={cn('h-14 gap-1 justify-start rounded-none border-b font-latin text-[2rem] leading-none font-light tracking-[-0.02em] transition-colors duration-slow', on ? 'border-foreground' : 'border-transparent text-muted-foreground hover:text-foreground')}
           >
-            {courseMinutes(course)}
+            {courseMinutes(course)}<span className="font-sans text-caption">분</span>
           </Button>
         )
       })}

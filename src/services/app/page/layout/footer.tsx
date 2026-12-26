@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Spa } from '@/lib/spa'
-import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { container } from '@/services/app/_components'
 import { menu } from './menu'
@@ -32,7 +31,6 @@ export function Footer({ spa }: { spa: Spa }) {
             ))}
           </ul>
         </nav>
-        {sampleSite ? <p className="text-caption text-muted-foreground md:col-span-3">견본 사이트예요. 스파와 관리사, 가격, 예약 현황은 가상이고 사진은 AI로 만들었어요.</p> : null}
       </div>
     </footer>
   )

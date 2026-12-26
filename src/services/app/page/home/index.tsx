@@ -20,7 +20,7 @@ export default function Home() {
   const course = courses.find(({ id }) => id === picked) ?? courses[1] ?? courses[0]
   return (
     <>
-      <Hero spa={spa} onPick={setPicked} />
+      <Hero spa={spa} selected={course} onPick={setPicked} />
       <TimeFinder spa={spa} therapists={therapists} course={course} onPick={setPicked} />
       <SpaceRow spa={spa} />
       <NoteBanner spa={spa} />

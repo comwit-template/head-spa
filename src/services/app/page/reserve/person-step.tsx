@@ -1,5 +1,6 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
 import { formatPhone } from '@/lib/booking'
 import { Checkbox } from '@/lib/components/ui/checkbox'
 import { Chip } from '@/lib/components/ui/chip'
@@ -18,17 +19,18 @@ export function PersonStep({ person, questions, errors, onChange }: { person: Pe
   const answer = (id: string, value: string) => onChange({ answers: { ...person.answers, [id]: value } })
   return (
     <>
-      <h1 className={pageTitle}>누가 오시나요?</h1>
+      <h1 className={pageTitle}>예약자 정보</h1>
+      {sampleSite ? <p className="mt-4 max-w-xl text-body text-pretty">예약 체험용입니다. 가명과 010-0000-0000으로 체험할 수 있습니다. 입력 내용은 이 브라우저에만 저장하며 매장에 전송하지 않습니다.</p> : null}
       <div className="mt-8 max-w-xl space-y-7">
         <div className="grid gap-5 sm:grid-cols-2">
           <div id="person-name">
             <TextField label="이름" required error={errors.name}>
-              <Input value={person.name} maxLength={20} autoComplete="name" onChange={(event) => onChange({ name: event.target.value })} className="h-13 bg-card text-body" />
+              <Input value={person.name} maxLength={20} autoComplete={sampleSite ? 'off' : 'name'} onChange={(event) => onChange({ name: event.target.value })} className="h-13 bg-card text-body" />
             </TextField>
           </div>
           <div id="person-phone">
             <TextField label="전화번호" required error={errors.phone}>
-              <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="010-0000-0000" value={person.phone} onChange={(event) => onChange({ phone: formatPhone(event.target.value) })} className="h-13 bg-card text-body tabular-nums" />
+              <Input type="tel" inputMode="tel" autoComplete={sampleSite ? 'off' : 'tel'} placeholder="010-0000-0000" value={person.phone} onChange={(event) => onChange({ phone: formatPhone(event.target.value) })} className="h-13 bg-card text-body tabular-nums" />
             </TextField>
           </div>
         </div>
@@ -56,11 +58,11 @@ export function PersonStep({ person, questions, errors, onChange }: { person: Pe
           )}
           {errors.answers ? <p role="alert" className="text-label text-destructive">{errors.answers}</p> : null}
         </div>
-        <TextField label="미리 하고 싶은 말" helperText="두피나 목에 상처가 있거나 수술, 시술을 받은 지 얼마 안 되셨으면 여기에 적지 말고 전화로 먼저 물어봐 주세요.">
+        <TextField label="요청사항" helperText="두피나 목에 상처가 있거나 최근 수술·시술을 받으셨다면 예약 전에 전화로 문의해 주세요. 건강 정보는 적지 마세요.">
           <Textarea value={person.memo} maxLength={300} onChange={(event) => onChange({ memo: event.target.value })} className="min-h-24 bg-card text-body" />
         </TextField>
         <div className="space-y-5 border-t border-border pt-6">
-          <Agree id="agreed" on={person.agreed} error={errors.agreed} onChange={(agreed) => onChange({ agreed })} title="개인정보 수집과 이용에 동의해요" text="이름과 전화번호를 예약을 확인하고 안내하는 데 쓰고, 다녀가신 뒤 1년이 지나면 지워요. 동의하지 않으면 신청할 수 없어요." />
+          <Agree id="agreed" on={person.agreed} error={errors.agreed} onChange={(agreed) => onChange({ agreed })} title={sampleSite ? '이 브라우저에 체험 내역 저장 동의' : '개인정보 수집·이용 동의'} text={sampleSite ? '이 브라우저에서 최근 체험 내역을 최대 10건까지 볼 수 있습니다.' : '예약 확인과 안내를 위해 이름과 전화번호를 수집하고 방문일로부터 1년 후 삭제합니다. 동의하지 않으면 예약을 신청할 수 없습니다.'} />
         </div>
       </div>
     </>

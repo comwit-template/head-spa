@@ -13,7 +13,7 @@ export default function Space() {
   const { spa, therapists } = view
   return (
     <div className="pt-8 pb-24 md:pt-16 md:pb-40">
-      <h1 className={cn(container, pageTitle)}>한 방에 한 분만</h1>
+      <h1 className={cn(container, pageTitle)}>1인 관리실과 대기 공간</h1>
       <div className="mt-8 space-y-16 md:mt-14 md:space-y-32">
         {spa.space.map((place, index) => <PlacePart key={place.id} spa={spa} therapists={therapists} place={place} first={index === 0} right={index % 2 === 0} />)}
       </div>
@@ -28,7 +28,7 @@ function PlacePart({ spa, therapists, place, first, right }: { spa: Spa; therapi
     <>
       <h2 className="text-[1.5rem] leading-tight font-light tracking-[-0.04em] md:text-[2.25rem]">{place.name}</h2>
       {place.text ? <p className="mt-3 max-w-sm text-body text-pretty text-soft-foreground">{place.text}</p> : null}
-      {who.length ? <p className="mt-3 text-label text-muted-foreground">{who.map(({ name }) => name).join(', ')} 관리사가 써요</p> : null}
+      {who.length ? <p className="mt-3 text-label text-muted-foreground">담당 관리사 · {who.map(({ name }) => name).join(', ')}</p> : null}
     </>
   )
   if (first)
@@ -43,7 +43,7 @@ function PlacePart({ spa, therapists, place, first, right }: { spa: Spa; therapi
       <Photo image={place.image} alt={`${spa.koreanName} ${place.name}`} sizes="(min-width: 768px) 67vw, 100vw" className={cn('aspect-[3/2] w-full', right && 'md:order-2')} />
       <div className="px-5 md:px-10">
         {words}
-        {place.room ? <Button asChild variant="outline" className="mt-6 h-12 px-6 text-body"><Link href="/reserve">예약</Link></Button> : null}
+        {place.room ? <Button asChild variant="outline" className="mt-6 h-12 px-6 text-body"><Link href="/reserve">코스 선택</Link></Button> : null}
       </div>
     </section>
   )

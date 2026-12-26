@@ -21,7 +21,7 @@ export default function Courses() {
   return (
     <div className="dark -mt-16 bg-background pt-16 text-foreground md:-mt-20 md:pt-20">
       <div className={cn(container, 'pt-8 pb-20 md:pt-16 md:pb-32')}>
-        <h1 className={pageTitle}>쉬는 길이를 견주어 보세요</h1>
+        <h1 className={pageTitle}>코스별 관리 시간과 가격</h1>
         <div className="mt-6 lg:hidden">
           <CourseTabs spa={spa} value={course.id} onChange={setPicked} />
           <div key={course.id} className="mt-8 animate-in fade-in-0 duration-700">
@@ -29,7 +29,7 @@ export default function Courses() {
             <p className="mt-6 text-body text-pretty">{course.line}</p>
             <p className="mt-1 text-body text-soft-foreground tabular-nums">{won(course.price)}</p>
             <div className="mt-10"><Stream spa={spa} course={course} /></div>
-            <Button asChild className="mt-10 h-13 w-full text-body font-medium"><Link href={`/reserve?course=${course.id}`}>{courseName(course)} 예약</Link></Button>
+            <Button asChild className="mt-10 h-13 w-full text-body font-medium"><Link href={`/reserve?course=${course.id}`}>{courseName(course)} 예약 가능 시간</Link></Button>
           </div>
         </div>
         <ul className="mt-16 grid gap-8 max-lg:hidden xl:gap-14" style={{ gridTemplateColumns: `repeat(${courses.length}, minmax(0, 1fr))` }}>
@@ -39,7 +39,7 @@ export default function Courses() {
       </div>
       {spa.tools.length ? (
         <section className={cn(container, 'pb-24 md:pb-40')}>
-          <h2 className={sectionTitle}>쓰는 도구</h2>
+          <h2 className={sectionTitle}>관리 도구</h2>
           <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 md:mt-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-6">
             {spa.tools.map((tool) => (
               <li key={tool.id}>
@@ -60,7 +60,8 @@ function Column({ spa, course }: { spa: Spa; course: Course }) {
   return (
     <>
       <h2 className="flex items-baseline gap-2"><span className={cn(latin, '-ml-[0.04em] text-[clamp(5rem,8.4vw,9rem)]')}>{courseMinutes(course)}</span><span className="text-body font-light">분</span></h2>
-      <p className="mt-6 min-h-12 text-body text-pretty text-soft-foreground">{course.line}</p>
+      <p className="mt-4 text-title-md font-light tabular-nums">{won(course.price)}</p>
+      <p className="mt-3 min-h-12 text-body text-pretty text-soft-foreground">{course.line}</p>
       <div className="relative mt-8 pl-6">
         <span aria-hidden="true" className="flow absolute inset-y-0 left-0 w-px bg-linear-to-b from-foreground via-border-strong to-foreground" />
         <ol>
@@ -68,14 +69,13 @@ function Column({ spa, course }: { spa: Spa; course: Course }) {
             <li key={`${step.name}${step.from}`} style={{ '--at': index, height: `${step.minutes * MINUTE}rem` } as React.CSSProperties} className="pour relative flex items-start justify-between gap-3">
               <span aria-hidden="true" className="absolute top-3 -left-6 h-px w-3 bg-foreground" />
               <span className="text-body whitespace-nowrap">{step.name}</span>
-              <span className="font-latin text-[1.0625rem] leading-6 font-light text-muted-foreground tabular-nums">{step.minutes}</span>
+              <span className="font-latin text-[1.0625rem] leading-6 font-light text-muted-foreground tabular-nums">{step.minutes}분</span>
             </li>
           ))}
         </ol>
         <span aria-hidden="true" className="absolute bottom-0 -left-3 h-px w-6 bg-foreground" />
       </div>
-      <p className="mt-7 text-title-md font-light tabular-nums">{won(course.price)}</p>
-      <Button asChild variant="outline" className="mt-4 h-12 px-6 text-body hover:bg-foreground hover:text-background"><Link href={`/reserve?course=${course.id}`}>{courseName(course)} 예약</Link></Button>
+      <Button asChild variant="outline" className="mt-6 h-12 px-3 text-body hover:bg-foreground hover:text-background"><Link href={`/reserve?course=${course.id}`}>{courseName(course)} 예약 가능 시간</Link></Button>
     </>
   )
 }

@@ -6,7 +6,7 @@ import { findCourse, therapistsFor, visitDays, visitTimes, type SpaView, type Vi
 
 export const STEPS = ['course', 'time', 'person', 'confirm'] as const
 export type Step = (typeof STEPS)[number]
-export const STEP_NAMES: Record<Step, string> = { course: '쉴 시간', time: '시각', person: '예약자', confirm: '확인' }
+export const STEP_NAMES: Record<Step, string> = { course: '코스', time: '방문 일시', person: '예약자', confirm: '확인' }
 
 type Change = {
   course?: string

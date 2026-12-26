@@ -147,8 +147,8 @@ describe('견본 예약', () => {
     const picky = therapists.find(({ courseIds }) => courseIds.length < spa.courses.length)
     if (picky) await expect(sampleBooking.create(input(picky.slug, spa.courses.find((course) => !canDo(picky, course))!.id))).rejects.toThrow('받지 않는 코스')
     const mine = input(therapists[0].slug, therapists[0].courseIds[0])
-    await expect(sampleBooking.create({ ...mine, minutes: 10 })).rejects.toThrow('시간이나 값이 바뀌었어요')
-    await expect(sampleBooking.create({ ...mine, price: 0 })).rejects.toThrow('시간이나 값이 바뀌었어요')
+    await expect(sampleBooking.create({ ...mine, minutes: 10 })).rejects.toThrow('코스 소요 시간이나 가격이 변경됐습니다')
+    await expect(sampleBooking.create({ ...mine, price: 0 })).rejects.toThrow('코스 소요 시간이나 가격이 변경됐습니다')
     await expect(sampleBooking.create({ ...mine, agreed: false as true })).rejects.toThrow('개인정보')
   })
   it('아무 데도 요청을 보내지 않는다', async () => {

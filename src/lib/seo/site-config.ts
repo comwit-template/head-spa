@@ -4,7 +4,7 @@ export const siteConfig = {
   /** 로고 글자. 관리자와 없는 화면에서 쓴다. 사이트의 이름은 스파 정보를 따른다. */
   wordmark: "Still Stone",
   title: "스틸스톤 Still Stone | 헤드스파 예약",
-  description: "30분, 60분, 90분, 120분. 쉬고 싶은 시간을 고르면 그 안에 하는 일이 순서대로 나와요. 그 길이가 통째로 비는 시각에 바로 예약하세요.",
+  description: "30분부터 120분까지 헤드스파 코스별 관리 순서와 가격을 비교하고 관리사별 예약 가능 시간을 확인할 수 있습니다.",
   /** 1200×630, public/og.png */
   ogImage: "/og.png",
   locale: "ko_KR",

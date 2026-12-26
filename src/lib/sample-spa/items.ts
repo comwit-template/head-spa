@@ -15,11 +15,11 @@ const square = photo(480, 480)
 const at = (hour: number, minute = 0) => hour * 60 + minute
 
 const step = (name: string, minutes: number, toolId: string | null, text = ''): Step => ({ name, minutes, toolId, text })
-const tea = step('차 한 잔', 5, null, '겉옷과 귀걸이를 맡기고 잠깐 앉아 계세요.')
-const press = '손가락 끝으로 이마 선부터 뒤통수까지 천천히 눌러요.'
-const pour = '미지근한 물을 이마 선에서 뒤로 흘려요.'
-const foam = '거품을 내고 부드러운 솔로 둥글게 쓸어요.'
-const oil = '향이 없는 기름을 손에 덜어 두피에 펴 발라요.'
+const tea = step('차 한 잔', 5, null, '겉옷과 귀걸이를 맡기고 차를 마시며 잠시 쉽니다.')
+const press = '손끝으로 이마 선부터 뒤통수까지 천천히 누릅니다.'
+const pour = '이마 선에서 뒤통수 쪽으로 미지근한 물을 흘립니다.'
+const foam = '부드러운 솔로 원을 그리며 두피를 씻습니다.'
+const oil = '두피에 무향 오일을 얇게 펴 바릅니다.'
 const course = (id: string, price: number, line: string, steps: Step[]): Course => ({ id, price, line, image: wide(`c${id}`), steps })
 
 export const spa: Spa = {
@@ -27,64 +27,64 @@ export const spa: Spa = {
   koreanName: '스틸스톤',
   hero: { text: '', image: screen('hero'), mobileImage: phone('hero-m') },
   courses: [
-    course('30', 45_000, '점심시간에 다녀가기 좋은 길이예요.', [
-      step('빗질', 5, 'comb', '엉킨 곳을 풀고 마른 머리를 빗어요.'),
-      step('물 붓기', 10, 'ladle', pour),
-      step('두피 누르기', 10, null, press),
-      step('물기 닦기', 5, 'towel', '수건으로 감싸 물기를 덜어 내요.'),
+    course('30', 45_000, '두피를 10분간 누른 뒤 수건으로 물기를 닦습니다.', [
+      step('빗질', 5, 'comb', '마른 머리를 빗어 엉킨 부분을 풉니다.'),
+      step('두피 적시기', 10, 'ladle', pour),
+      step('두피 지압', 10, null, press),
+      step('물기 닦기', 5, 'towel', '드라이 없이 수건으로만 물기를 닦습니다.'),
     ]),
-    course('60', 80_000, '처음 오시면 이 길이가 편해요.', [
+    course('60', 80_000, '거품으로 두피를 씻고 뿌리부터 말립니다.', [
       tea,
-      step('빗질', 5, 'comb', '엉킨 곳을 풀고 마른 머리를 빗어요.'),
-      step('물 붓기', 10, 'ladle', pour),
-      step('거품과 솔', 10, 'brush', foam),
-      step('두피 누르기', 15, null, press),
-      step('따뜻한 수건', 5, 'towel', '목 뒤에 받치고 가만히 둬요.'),
-      step('말리기', 10, null, '바람을 약하게 해서 뿌리부터 말려요.'),
+      step('빗질', 5, 'comb', '마른 머리를 빗어 엉킨 부분을 풉니다.'),
+      step('두피 적시기', 10, 'ladle', pour),
+      step('거품 세정', 10, 'brush', foam),
+      step('두피 지압', 15, null, press),
+      step('따뜻한 수건', 5, 'towel', '따뜻한 수건을 목 뒤에 받칩니다.'),
+      step('말리기', 10, null, '약한 바람으로 뿌리부터 말립니다.'),
     ]),
-    course('90', 120_000, '목과 어깨까지 돌로 눌러요.', [
+    course('90', 120_000, '따뜻한 돌로 목과 어깨를 15분간 누릅니다.', [
       tea,
-      step('빗질', 10, 'comb', '뒤에서 앞으로, 다시 앞에서 뒤로 빗어요.'),
-      step('기름 바르기', 10, 'oil', oil),
-      step('물 붓기', 15, 'ladle', pour),
-      step('거품과 솔', 10, 'brush', foam),
-      step('목과 어깨', 15, 'stone', '데운 돌을 목 옆과 어깨에 대고 눌러요.'),
-      step('두피 누르기', 10, null, press),
-      step('따뜻한 수건', 5, 'towel', '목 뒤에 받치고 가만히 둬요.'),
-      step('말리기', 10, null, '바람을 약하게 해서 뿌리부터 말려요.'),
+      step('빗질', 10, 'comb', '뒤에서 앞으로 한 번, 앞에서 뒤로 한 번 빗습니다.'),
+      step('오일 바르기', 10, 'oil', oil),
+      step('두피 적시기', 15, 'ladle', pour),
+      step('거품 세정', 10, 'brush', foam),
+      step('목과 어깨', 15, 'stone', '따뜻한 돌로 목 옆과 어깨를 누릅니다.'),
+      step('두피 지압', 10, null, press),
+      step('따뜻한 수건', 5, 'towel', '따뜻한 수건을 목 뒤에 받칩니다.'),
+      step('말리기', 10, null, '약한 바람으로 뿌리부터 말립니다.'),
     ]),
-    course('120', 160_000, '끝나고 20분은 그대로 누워 계세요.', [
+    course('120', 160_000, '머리를 말리기 전 20분 휴식이 코스에 포함됩니다.', [
       tea,
-      step('빗질', 10, 'comb', '뒤에서 앞으로, 다시 앞에서 뒤로 빗어요.'),
-      step('기름 바르기', 10, 'oil', oil),
-      step('물 붓기', 15, 'ladle', pour),
-      step('거품과 솔', 10, 'brush', foam),
-      step('목과 어깨', 20, 'stone', '데운 돌을 목 옆과 어깨에 대고 눌러요.'),
-      step('두피 누르기', 15, null, press),
-      step('따뜻한 수건', 5, 'towel', '목 뒤에 받치고 가만히 둬요.'),
-      step('그대로 쉬기', 20, null, '불을 낮추고 물소리만 남겨 둬요.'),
-      step('말리기', 10, null, '바람을 약하게 해서 뿌리부터 말려요.'),
+      step('빗질', 10, 'comb', '뒤에서 앞으로 한 번, 앞에서 뒤로 한 번 빗습니다.'),
+      step('오일 바르기', 10, 'oil', oil),
+      step('두피 적시기', 15, 'ladle', pour),
+      step('거품 세정', 10, 'brush', foam),
+      step('목과 어깨', 20, 'stone', '따뜻한 돌로 목 옆과 어깨를 누릅니다.'),
+      step('두피 지압', 15, null, press),
+      step('따뜻한 수건', 5, 'towel', '따뜻한 수건을 목 뒤에 받칩니다.'),
+      step('휴식', 20, null, '조명을 낮춘 관리실에서 그대로 누워 쉽니다.'),
+      step('말리기', 10, null, '약한 바람으로 뿌리부터 말립니다.'),
     ]),
   ],
   tools: [
-    { id: 'comb', name: '뿔빗', text: '살이 넓어 엉킨 머리도 당기지 않아요.', image: square('comb') },
-    { id: 'stone', name: '검은 돌', text: '더운물에 데워 목과 어깨에 대요.', image: square('stone') },
-    { id: 'oil', name: '기름', text: '향이 없는 것 한 가지만 써요.', image: square('oil') },
-    { id: 'brush', name: '둥근 솔', text: '손님마다 씻어 말린 것으로 바꿔요.', image: square('brush') },
-    { id: 'ladle', name: '물국자', text: '물을 조금씩 얇게 흘려요.', image: square('ladle') },
-    { id: 'towel', name: '리넨 수건', text: '어깨까지 덮고 시작해요.', image: square('towel') },
+    { id: 'comb', name: '뿔빗', text: '빗살 간격이 넓어 엉킨 머리를 풀 때 씁니다.', image: square('comb') },
+    { id: 'stone', name: '검은 돌', text: '따뜻한 물에 데워 목과 어깨에 댑니다.', image: square('stone') },
+    { id: 'oil', name: '무향 오일', text: '두피를 적시기 전에 바릅니다.', image: square('oil') },
+    { id: 'brush', name: '둥근 솔', text: '한 분마다 세척해 말린 솔로 교체합니다.', image: square('brush') },
+    { id: 'ladle', name: '물국자', text: '이마 선을 따라 물을 조금씩 흘립니다.', image: square('ladle') },
+    { id: 'towel', name: '리넨 수건', text: '관리를 시작할 때 어깨까지 덮습니다.', image: square('towel') },
   ],
-  priceNote: '모두 견본 가격이에요. 머리 길이가 달라도 시간과 가격은 같아요.',
+  priceNote: '머리 길이와 관계없이 코스별 관리 시간과 가격은 같습니다.',
   note: {
-    title: '말은 처음에\n한 번만 여쭤봐요',
-    text: '얼마나 세게 누를지, 물이 뜨겁지 않은지. 그다음은 끝날 때까지 조용히 해요. 필요하시면 손만 들어 주세요.',
+    title: '압과 물 온도를 먼저 맞춥니다',
+    text: '처음에 원하는 세기와 물 온도를 여쭙고 조용히 관리합니다. 중간에 조절이 필요하면 손을 들어 주세요.',
     image: wide('cup'),
     mobileImage: card('cup-m'),
   },
   space: [
-    { id: 'water', name: '물의 방', text: '천장에서 물이 한 줄기 떨어져요. 한 번에 한 분만 계세요.', room: true, image: wide('water') },
-    { id: 'dry', name: '마른 방', text: '물소리가 낮고 창으로 빛이 조금 들어요. 한 번에 한 분만 계세요.', room: true, image: wide('dry') },
-    { id: 'tea', name: '기다리는 자리', text: '앞뒤로 조금 앉았다 가셔도 돼요.', room: false, image: wide('tea') },
+    { id: 'water', name: '물의 방', text: '물소리를 들으며 혼자 쉬는 1인 관리실입니다.', room: true, image: wide('water') },
+    { id: 'dry', name: '마른 방', text: '물소리가 더 작은 1인 관리실입니다.', room: true, image: wide('dry') },
+    { id: 'tea', name: '기다리는 자리', text: '관리 전후에 잠시 쉬어 가실 수 있습니다.', room: false, image: wide('tea') },
   ],
   hours: {
     week: [
@@ -96,22 +96,22 @@ export const spa: Spa = {
     lunch: { from: at(13), to: at(14) },
     closures: [{ day: '01-01', name: '새해 첫날' }],
   },
-  booking: { step: 30, buffer: 10, lead: 60, months: 2, cancel: '취소는 전날 저녁 7시까지 알려 주세요. 확정하기 전에는 예약 확인에서 바로 취소하실 수 있어요.' },
+  booking: { step: 30, buffer: 10, lead: 60, months: 2, cancel: '취소는 방문 전날 오후 7시까지 알려 주세요. 확정 전에는 예약 확인에서 직접 취소할 수 있습니다.' },
   guides: [
-    { title: '상처가 있거나 수술한 뒤라면', text: '두피나 목에 상처가 있거나 수술, 시술을 받은 지 얼마 안 되셨으면 예약하기 전에 전화로 먼저 물어봐 주세요. 받지 못하는 날도 있어요.' },
-    { title: '머리는 그대로 오세요', text: '감고 오지 않으셔도 돼요. 렌즈와 귀걸이는 빼고 시작해요.' },
-    { title: '늦으면 전화 주세요', text: '다음 분이 계셔서 늦은 만큼 시간이 줄어요. 전화를 주시면 비는 시각으로 옮겨 드려요.' },
+    { title: '예약 전 전화 상담', text: '두피나 목에 상처가 있거나 최근 수술·시술을 받으셨다면 예약 전에 전화로 먼저 문의해 주세요. 상태에 따라 관리가 어려울 수 있습니다.' },
+    { title: '방문 준비', text: '미리 머리를 감지 않으셔도 됩니다. 관리 전에는 렌즈와 귀걸이를 빼 주세요.' },
+    { title: '늦으면 전화 주세요', text: '다음 예약 때문에 늦은 만큼 관리 시간이 줄어듭니다. 전화 주시면 빈 시간으로 옮겨 드립니다.' },
   ],
   location: {
-    address: '○○시 ○○구 물돌길 9, 지하 1층 (견본 주소)',
+    address: '○○시 ○○구 물돌길 9, 지하 1층',
     map: wide('map'),
     mapUrl: '',
     x: 67,
     y: 70,
     image: wide('door'),
     guides: [
-      { title: '지하철', text: '○○역 4번 출구로 나와 물길을 따라 걸어오세요. 7분쯤 걸려요.' },
-      { title: '차', text: '건물 뒤에 한 대를 세울 수 있어요. 예약할 때 하고 싶은 말에 적어 주세요.' },
+      { title: '지하철', text: '○○역 4번 출구에서 물길을 따라 걸어서 약 7분 거리입니다.' },
+      { title: '주차', text: '건물 뒤에 한 대만 주차할 수 있습니다. 차를 가져오시면 예약 시 요청사항에 적어 주세요.' },
     ],
   },
   contact: { phone: '010-0000-0000', email: '', owner: '홍길동', businessNumber: '000-00-00000', instagram: '' },
@@ -128,8 +128,8 @@ export const therapists: (TherapistInput & Pick<Therapist, 'slug'>)[] = [
     slug: 'seo',
     name: '서이안',
     role: '원장',
-    line: '물을 오래, 얇게 흘려요.',
-    intro: '처음 오신 분은 물 온도부터 맞춰요. 손이 느린 편이라 조용히 주무시고 싶은 분께 맞아요.',
+    line: '가는 물줄기로 두피를 천천히 적십니다.',
+    intro: '물 온도를 먼저 맞춘 뒤 조용히 쉬실 수 있도록 천천히 관리합니다.',
     photo: card('seo'),
     courseIds: ['30', '60', '90', '120'],
     roomId: 'water',
@@ -140,8 +140,8 @@ export const therapists: (TherapistInput & Pick<Therapist, 'slug'>)[] = [
     slug: 'ma',
     name: '마도현',
     role: '관리사',
-    line: '목과 어깨를 돌로 눌러요.',
-    intro: '세게 받고 싶은 분께 맞아요. 누르기 전에 세기를 세 번 바꿔 보여 드리고 고르시게 해요.',
+    line: '목과 어깨에 따뜻한 돌을 씁니다.',
+    intro: '90분과 120분 코스에서 목과 어깨를 관리합니다. 세 가지 강도를 직접 느껴 보고 고르실 수 있습니다.',
     photo: card('ma'),
     courseIds: ['30', '60', '90', '120'],
     roomId: 'dry',
@@ -152,8 +152,8 @@ export const therapists: (TherapistInput & Pick<Therapist, 'slug'>)[] = [
     slug: 'yu',
     name: '유해린',
     role: '관리사',
-    line: '가볍게 쓸고 천천히 말려요.',
-    intro: '약하게 받고 싶은 분께 맞아요. 빗질을 넉넉히 하고 머리가 다 마를 때까지 곁에 있어요.',
+    line: '약한 압으로 부드럽게 관리합니다.',
+    intro: '빗질에 시간을 들이고 60분과 90분 코스에서는 약한 바람으로 머리를 말립니다.',
     photo: card('yu'),
     courseIds: ['30', '60', '90'],
     roomId: 'water',
@@ -163,6 +163,6 @@ export const therapists: (TherapistInput & Pick<Therapist, 'slug'>)[] = [
 ]
 
 export const questions: (QuestionInput & { id: string })[] = [
-  { id: 'first', label: '저희 스파는 처음이세요?', kind: 'choice', options: ['처음이에요', '다녀간 적 있어요'], required: true },
-  { id: 'press', label: '누르는 세기', kind: 'choice', options: ['약하게', '보통으로', '세게', '그날 정할게요'], required: false },
+  { id: 'first', label: '방문 경험', kind: 'choice', options: ['첫 방문', '재방문'], required: true },
+  { id: 'press', label: '원하는 압', kind: 'choice', options: ['약하게', '보통으로', '세게', '방문 당일 결정'], required: false },
 ]
